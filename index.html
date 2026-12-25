@@ -6,8 +6,22 @@
 <body>
 
     <script>
-        cost scene = new THREE.Scene();
+        const scene = new THREE.Scene();
         scene.background = new THREE.Clolor(0x444444);
+
+        const camera = new THREE.PerspectiveCamera(
+            90,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            1000
+        );
+
+        const render = THREE.WebGLRenderer({
+            antialias: true
+        });
+        render.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+        renderer.render(scene, camera)
     </script>
     
 </body>
