@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>FNaF:SB HTMLed</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+    </style>
 </head>
 <body>
-
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script>
         const scene = new THREE.Scene();
-        scene.background = new THREE.Clolor(0x444444);
+        scene.background = new THREE.Color(0x444444);
 
         const camera = new THREE.PerspectiveCamera(
             90,
@@ -16,14 +23,13 @@
             1000
         );
 
-        const render = THREE.WebGLRenderer({
+        const renderer = new THREE.WebGLRenderer({
             antialias: true
         });
-        render.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(window.innerWidth, window.innerHeight);
         document.body.appendChild(renderer.domElement);
-        renderer.setClearClolor(0x444444);
-        renderer.render(scene, camera)
+        
+        renderer.render(scene, camera);
     </script>
-    
 </body>
 </html>
